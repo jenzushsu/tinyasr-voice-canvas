@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Say it, make it · Build in 60</title><script src="./theme.js"></script><link rel="stylesheet" href="./style.css"></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#22392d"/><path d="M10 18v5m5-11v16m5-20v24m5-18v12m5-9v6" stroke="#d7f782" stroke-linecap="round" stroke-width="3"/></svg><div>Say it, <em>make it.</em><small>Build in 60</small></div></div>
+<button id="theme" aria-label="Dark mode" aria-pressed="false" title="Dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.6 14A9 9 0 0 1 10 3.4 9 9 0 1 0 20.6 14Z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button>
+<details id="stats"><summary><span id="cache">Checking cache…</span><svg viewBox="0 0 24 24"><path d="M4 19v-5m5 5V6m5 13v-9m5 9V3"/></svg></summary>
+<section><strong>TinyASR · English</strong>
+<dl><dt>Connection</dt><dd id="net">—</dd><dt>Model pack</dt><dd id="size">—</dd><dt>All voice files</dt><dd id="bytes">—</dd><dt>From cache</dt><dd id="reuse">—</dd><dt>Startup</dt><dd id="startup">—</dd><dt>Last voice action</dt><dd id="lag">—</dd></dl>
+<p>Startup includes loading and verifying voice files. Action time estimates the delay from the last spoken word to the canvas update.</p>
+<p>Only app files and models are cached. Audio stays on this device.</p>
+<a href="https://github.com/dkaraush/tinyasr">TinyASR</a> · <a href="LICENSE.txt">Apache 2.0</a> · <a href="Silero-LICENSE.txt">Silero VAD</a></section></details>
+</header>
+<div id="canvas" aria-label="Artwork canvas">
+<div id="empty">
+<svg viewBox="0 0 312 168" aria-hidden="true">
+<rect x="30" y="40" width="108" height="108" rx="16" transform="rotate(-13 84 94)" fill="#b6d958"/>
+<circle cx="154" cy="76" r="68" fill="#507fe4"/>
+<path d="M235 42Q241 30 248 43L298 136Q304 149 290 149H190Q177 149 183 136Z" fill="#fa896f" transform="rotate(9 240 100)"/>
+<g stroke="#263c32" stroke-width="2" stroke-linecap="round"><path d="M49 26l-8-13m19 10 2-13M39 33l-13-4"/></g>
+</svg>
+<h1>What will you <em>make?</em></h1>
+<p>Make a shape bounce or turn speech into type.</p>
+</div><div id="objects"></div><div id="words" hidden></div></div>
+<nav id="tools" hidden><span id="count"></span><button id="undo" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></svg></button><button id="clear" title="Clear canvas" aria-label="Clear canvas"><svg viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></nav>
+<footer>
+<div id="guide" popover aria-labelledby="guide-title" role="dialog"><div class="guide-head"><strong id="guide-title">Command guide</strong><button type="button" popovertarget="guide" popovertargetaction="hide" aria-label="Close guide">×</button></div><p id="guide-note"></p><div id="examples"></div></div>
+<div id="heard"></div><div id="state" role="status"></div>
+<div id="setup" hidden>
+  <div class="setup-line">
+    <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <strong id="stage" role="status">Preparing voice…</strong>
+    <span id="amount"></span>
+    <button type="button" id="cancel">Cancel</button>
+  </div>
+  <progress id="progress" aria-labelledby="stage"></progress>
+</div>
+<div id="suggestions" aria-label="Suggested commands"></div>
+<form id="command-form">
+<button id="mic" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg><span id="miclabel">Enable voice</span></button>
+<input id="command" aria-label="Command" autocomplete="off" maxlength="120" placeholder="Try “Add a blue square”">
+<button id="help" type="button" popovertarget="guide" aria-label="Command guide" title="Command guide"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg></button>
+<button type="submit" aria-label="Make it" title="Make it"><svg viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></svg></button>
+</form>
+<div id="hint" role="status">TinyASR · Audio stays on this device</div>
+</footer></main><script type="module" src="./app.js"></script></body></html>
