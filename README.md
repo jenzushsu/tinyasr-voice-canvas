@@ -4,6 +4,10 @@ A browser-based canvas powered by TinyASR for **Build in 60**. Say “Add a blue
 
 [Open the demo](https://simi.jenjanjam.chatgpt.site/) · [TinyASR](https://github.com/dkaraush/tinyasr) · [Third-party notices](dist/THIRD_PARTY_NOTICES.md)
 
+| Canvas mode · “Spin all” | Caption mode · “Replay my words” |
+| :---: | :---: |
+| [![Light canvas with a spinning purple square, blue circle and red triangle](docs/tinyasr-shapes-light.jpg)](docs/tinyasr-shapes-light.jpg) | [![Dark canvas showing the typed phrase “Say it, make it.” and replay controls](docs/tinyasr-replay-dark.jpg)](docs/tinyasr-replay-dark.jpg) |
+
 ## Try it
 
 1. Choose **Enable voice** (the microphone icon on small screens). The first setup downloads about 36.2 MB for the English model, a WebAssembly runtime and voice activity detection.
